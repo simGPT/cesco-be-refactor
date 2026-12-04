@@ -19,10 +19,14 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Table(
     name = "post",
-    indexes =
-        @Index(
-            name = "idx_post_road_building_created",
-            columnList = "road_code, building_number, created_at"))
+    indexes = {
+      @Index(
+          name = "idx_post_road_building_created",
+          columnList = "road_code, building_number, created_at"),
+      @Index(
+          name = "idx_post_road_building_popular",
+          columnList = "road_code, building_number, popular_snapshot, post_id")
+    })
 public class Post extends BaseTimeEntity {
 
   @Id
@@ -41,6 +45,10 @@ public class Post extends BaseTimeEntity {
   @Builder.Default
   @Column(nullable = false)
   private Integer likeCount = 0; // 좋아요 수
+
+  @Builder.Default
+  @Column(nullable = false)
+  private Integer popularSnapshot = 0; // 인기순 스냅샷
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "user_id", nullable = false)
