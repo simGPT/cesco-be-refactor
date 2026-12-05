@@ -11,6 +11,11 @@ import org.springframework.data.repository.query.Param;
 
 public interface PostRepository extends JpaRepository<Post, Long> {
 
+  // 모든 게시글의 popular_snapshot 을 like_count 에 동기화 하는 메서드
+  @Modifying
+  @Query("UPDATE Post p SET p.popularSnapshot = p.likeCount WHERE p.popularSnapshot <> p.likeCount")
+  int syncAllPopularSnapshot();
+
   // 좋아요 수 + 1 메서드
   @Modifying
   @Query("UPDATE Post p SET p.likeCount = p.likeCount+1 where p.postId = :postId")
