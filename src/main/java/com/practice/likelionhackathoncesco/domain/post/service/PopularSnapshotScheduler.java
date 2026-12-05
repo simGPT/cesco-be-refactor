@@ -12,17 +12,17 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class PopularSnapshotScheduler {
 
-    private final PostRepository postRepository;
+  private final PostRepository postRepository;
 
-    @Scheduled(fixedDelayString = "${post.popular-snapshot.sync-interval-ms}")
-    @Transactional
-    public void syncPopularSnapshot() {
-        log.info("[PopularSnapshotScheduler] popularSnapshot 동기화 시작");
-        try {
-            postRepository.syncAllPopularSnapshot();
-            log.info("[PopularSnapshotScheduler] popularSnapshot 동기화 완료");
-        } catch (Exception e) {
-            log.error("[PopularSnapshotScheduler] popularSnapshot 동기화 실패: {}", e.getMessage());
-        }
+  @Scheduled(fixedDelayString = "${post.popular-snapshot.sync-interval-ms}")
+  @Transactional
+  public void syncPopularSnapshot() {
+    log.info("[PopularSnapshotScheduler] popularSnapshot 동기화 시작");
+    try {
+      postRepository.syncAllPopularSnapshot();
+      log.info("[PopularSnapshotScheduler] popularSnapshot 동기화 완료");
+    } catch (Exception e) {
+      log.error("[PopularSnapshotScheduler] popularSnapshot 동기화 실패: {}", e.getMessage());
     }
+  }
 }
