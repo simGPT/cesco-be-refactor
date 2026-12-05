@@ -54,9 +54,11 @@ public class Post extends BaseTimeEntity {
   @JoinColumn(name = "user_id", nullable = false)
   private User user; // 사용자 ID(FK)
 
+  @Builder.Default
   @OneToMany(mappedBy = "post", cascade = CascadeType.REMOVE, orphanRemoval = true)
   private List<Like> likes = new ArrayList<>();
 
+  @Builder.Default
   @OneToMany(mappedBy = "post", cascade = CascadeType.REMOVE, orphanRemoval = true)
   private List<Comment> comments = new ArrayList<>();
 
