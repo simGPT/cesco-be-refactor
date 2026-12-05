@@ -191,7 +191,7 @@ public class PostService {
           case "popular" -> postRepository.findAllByPopularCursor(
               roadCode,
               buildingNumber,
-              postCursor.getLikeCount(),
+              postCursor.getPopularSnapshot(),
               postCursor.getPostId(),
               pageable);
           case "latest" -> postRepository.findAllByLatestCursor(

@@ -46,13 +46,13 @@ public interface PostRepository extends JpaRepository<Post, Long> {
       """
                     SELECT p FROM Post p
                     WHERE p.roadCode = :roadCode AND p.buildingNumber = :buildingNumber
-                      AND (p.likeCount < :likeCount OR (p.likeCount = :likeCount AND p.postId < :postId))
-                    ORDER BY p.likeCount DESC, p.postId DESC
+                      AND (p.popularSnapshot < :popularSnapshot OR (p.popularSnapshot = :popularSnapshot AND p.postId < :postId))
+                    ORDER BY p.popularSnapshot DESC, p.postId DESC
                     """)
   List<Post> findAllByPopularCursor(
       @Param("roadCode") String roadCode,
       @Param("buildingNumber") String buildingNumber,
-      @Param("likeCount") Integer likeCount,
+      @Param("popularSnapshot") Integer popularSnapshot,
       @Param("postId") Long postId,
       Pageable pageable);
 }

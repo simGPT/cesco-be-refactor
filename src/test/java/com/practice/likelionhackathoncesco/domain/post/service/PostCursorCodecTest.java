@@ -33,7 +33,7 @@ class PostCursorCodecTest {
     // 디코딩한 java 객체 각 필드 값이 동일한지 검증
     assertThat(decoded.getSort()).isEqualTo(cursor.getSort());
     assertThat(decoded.getCreatedAt()).isEqualTo(cursor.getCreatedAt());
-    assertThat(decoded.getLikeCount()).isNull();
+    assertThat(decoded.getPopularSnapshot()).isNull();
     assertThat(decoded.getPostId()).isEqualTo(cursor.getPostId());
   }
 
@@ -46,7 +46,7 @@ class PostCursorCodecTest {
 
     assertThat(decoded.getSort()).isEqualTo(cursor.getSort());
     assertThat(decoded.getCreatedAt()).isNull();
-    assertThat(decoded.getLikeCount()).isEqualTo(cursor.getLikeCount());
+    assertThat(decoded.getPopularSnapshot()).isEqualTo(cursor.getPopularSnapshot());
     assertThat(decoded.getPostId()).isEqualTo(cursor.getPostId());
   }
 
