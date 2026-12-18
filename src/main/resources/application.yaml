@@ -58,6 +58,8 @@ spring:
     username: root
     password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      leak-detection-threshold: 3000 # 커넥션 3초 이상 반납하지 않으면 경고
   jpa:
     hibernate:
       ddl-auto: update
@@ -66,6 +68,11 @@ spring:
       hibernate:
         format_sql: true
         dialect: org.hibernate.dialect.MySQLDialect
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, metrics
 
 ---
 
@@ -79,6 +86,8 @@ spring:
     username: ${DB_USERNAME:}
     password: ${DB_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      leak-detection-threshold: 30000 # 커넥션 30초 이상 반납하지 않으면 경고
   jpa:
     hibernate:
       ddl-auto: update # 일단 개발 서버이기 때문에 편의를 위해 none -> update로 수정
@@ -86,6 +95,14 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
+management:
+  server:
+    port: 9090
+    address: 127.0.0.1
+  endpoints:
+    web:
+      exposure:
+        include: health, metrics
 
 ---
 
@@ -99,6 +116,8 @@ spring:
     username: ${DB_USERNAME:}
     password: ${DB_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      leak-detection-threshold: 30000 # 커넥션 30초 이상 반납하지 않으면 경고
   jpa:
     hibernate:
       ddl-auto: none
@@ -106,3 +125,11 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
+management:
+  server:
+    port: 9090
+    address: 127.0.0.1
+  endpoints:
+    web:
+      exposure:
+        include: health, metrics
