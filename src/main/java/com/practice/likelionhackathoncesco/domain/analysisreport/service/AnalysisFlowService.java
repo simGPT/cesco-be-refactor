@@ -39,7 +39,8 @@ public class AnalysisFlowService {
 
   // 분석 리포트를 위한 등기부등본 S3 업로드 + DB 저장
   @Transactional
-  public AnalysisReport uploadDocuments(PathName pathName, MultipartFile file, StopWatch stopWatch) {
+  public AnalysisReport uploadDocuments(
+      PathName pathName, MultipartFile file, StopWatch stopWatch) {
 
     stopWatch.start("S3 업로드 + DB 저장 (트랜잭션-1: uploadDocuments)");
     AnalysisReport savedReport =
