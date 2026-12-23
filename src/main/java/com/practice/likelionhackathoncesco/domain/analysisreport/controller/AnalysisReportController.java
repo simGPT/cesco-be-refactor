@@ -16,12 +16,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.util.StopWatch;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 @Slf4j
@@ -46,8 +42,11 @@ public class AnalysisReportController {
       @Parameter(description = "상세 주소") @RequestParam("detailAddress") String detailAddress,
       @Parameter(description = "예시 파일 여부") @RequestParam("isExample") Integer isExample) {
 
+    StopWatch stopWatch = new StopWatch("분석 API 구간별 소요 시간");
+
     AnalysisReport savedReport =
-        analysisFlowService.uploadDocuments(PathName.PROPERTYREGISTRY, file); // S3 업로드 + DB 저장
+        analysisFlowService.uploadDocuments(
+            PathName.PROPERTYREGISTRY, file, stopWatch); // S3 업로드 + DB 저장
 
     // ptAnalysisRequest 생성 (파일 제외하고)
     GptAnalysisRequest gptAnalysisRequest =
@@ -60,7 +59,8 @@ public class AnalysisReportController {
             isExample);
 
     AnalysisReportResponse analysisReportResponse =
-        analysisFlowService.processAnalysisReport(savedReport.getReportId(), gptAnalysisRequest);
+        analysisFlowService.processAnalysisReport(
+            savedReport.getReportId(), gptAnalysisRequest, stopWatch);
     return ResponseEntity.ok(BaseResponse.success("분석리포트 결과 반환 완료", analysisReportResponse));
   }
 

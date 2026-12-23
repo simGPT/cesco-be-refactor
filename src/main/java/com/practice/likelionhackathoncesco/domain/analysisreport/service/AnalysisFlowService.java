@@ -39,8 +39,10 @@ public class AnalysisFlowService {
 
   // 분석 리포트를 위한 등기부등본 S3 업로드 + DB 저장
   @Transactional
-  public AnalysisReport uploadDocuments(PathName pathName, MultipartFile file) {
+  public AnalysisReport uploadDocuments(
+      PathName pathName, MultipartFile file, StopWatch stopWatch) {
 
+    stopWatch.start("S3 업로드 + DB 저장 (트랜잭션-1: uploadDocuments)");
     AnalysisReport savedReport =
         fileService.uploadFile(
             pathName,
@@ -48,14 +50,13 @@ public class AnalysisFlowService {
             () -> AnalysisReport.builder().processingStatus(ProcessingStatus.UPLOADED).build(),
             analysisReportRepository,
             null);
+    stopWatch.stop();
 
     return savedReport;
   }
 
   public AnalysisReportResponse processAnalysisReport(
-      Long reportId, GptAnalysisRequest gptAnalysisRequest) {
-
-    StopWatch stopWatch = new StopWatch("분석 API 구간별 소요 시간");
+      Long reportId, GptAnalysisRequest gptAnalysisRequest, StopWatch stopWatch) {
     List<Map<String, String>> promptsForDept; // 근저당 프롬프트
     List<Map<String, String>> prompts; // 분석레포트 프롬프트
 
@@ -108,7 +109,7 @@ public class AnalysisFlowService {
     GptResponse gptResponse = gptService.parseGptResponse(content);
 
     // 6. 분석 리포트 분석 후 DB 업데이트
-    stopWatch.start("DB 저장");
+    stopWatch.start("DB 저장 (트랜잭션-2: updateAnalysisReport)");
     AnalysisReportResponse analysisReportResponse =
         analysisReportService.updateAnalysisReport(gptResponse, gptSecRequest, reportId);
     stopWatch.stop();
