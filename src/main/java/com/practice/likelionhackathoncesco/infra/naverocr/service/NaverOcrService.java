@@ -137,6 +137,8 @@ public class NaverOcrService {
               String.class // 응답 타입
               );
 
+      log.info("[NaverOcrService] OCR 응답 원문: {}", response.getBody());
+
       // 응답에서 텍스트 파싱 (응답을 정리한다고 생각) 하여 반환
       return ocrResponseParser.parseResponse(response);
 
