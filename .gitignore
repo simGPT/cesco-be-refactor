@@ -44,3 +44,6 @@ src/main/resources/*.yml
 .env.development.local
 .env.test.local
 .env.production.local
+loadtest.env
+hikari-*.csv
+wiremock/__files/
