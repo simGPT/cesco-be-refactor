@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPattern": "/openai-chat.*",
+    "bodyPatterns": [
+      {
+        "contains": "safetyDescription"
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "gpt-analysis-response.json",
+    "fixedDelayMilliseconds": 3500
+  }
+}

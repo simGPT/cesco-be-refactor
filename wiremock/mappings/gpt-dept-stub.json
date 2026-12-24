@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPattern": "/openai-chat.*",
+    "bodyPatterns": [
+      {
+        "contains": "dangerNum"
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "gpt-dept-response.json",
+    "fixedDelayMilliseconds": 2000
+  }
+}
